@@ -6,9 +6,9 @@
 
 ## エクスポートの進行フロー
 
-1. **手動ログインとチャプター収集。** 通常の Chromium ウィンドウを開き、必要な場合のみ手動でログインしたあと、対象 Book 配下のチャプター URL を収集します。
-2. **ヘッドレスでの A4 レンダリング。** 保存したローカルプロファイルをヘッドレスで開き直し、不要なメディアやトラッキング通信を遮断したうえで各チャプターを A4 PDF として描画します（失敗時は 1 回自動リトライします）。
-3. **PDF 結合と出力。** 全チャプターのページを結合し、`output/Cursor-pstack-book.pdf` へ保存します（`output/` ディレクトリは自動作成されます）。完了後、チャプター数・総ページ数・ファイルサイズを表示します。
+1. **手動ログインとチャプター収集。** 通常の Chromium ウィンドウを開き、必要な場合のみ手動でログインしたあと、書籍タイトル・著者・対象 Book 配下のチャプター URL を収集します。
+2. **ヘッドレスでのレンダリング。** 保存したローカルプロファイルをヘッドレスで開き直し、不要なメディアやトラッキング通信を遮断したうえで各チャプターを PDF（`A4` または `Letter`）として描画します（失敗時は 1 回自動リトライします）。
+3. **表紙・概要・目次・しおり生成と PDF 結合。** 書籍タイトル・著者・カバー画像を使った表紙ページ、書籍説明文の概要（Synopsis）ページ、クリック可能なページ番号付き目次ページと PDF しおり（`/Outlines`）を付与して圧縮結合し、`output/<slug>.pdf` へ保存します。`--keep-chapters` 指定時は各チャプター PDF と `manifest.json` も保存します。
 
 ## 開発者向けガイド (DX)
 
@@ -27,23 +27,29 @@ npm install
 npx playwright install chromium
 ```
 
-2. デフォルトの Book をエクスポートします:
+2. エクスポーターを実行し、プロンプトに任意の Zenn Book URL を貼り付けます（または `--url` で直接指定します）:
 
 ```bash
 npm run export
 ```
 
-3. 開いた Chromium ウィンドウで Zenn Book の表示を確認し（ログインを求められた場合はブラウザ上で手動ログインし）、ターミナルに戻って Enter を押します。完了後、`output/Cursor-pstack-book.pdf` に PDF が保存されます。
+3. 開いた Chromium ウィンドウで Zenn Book の表示を確認し（ログインを求められた場合はブラウザ上で手動ログインし）、ターミナルに戻って Enter を押します。完了後、`output/<slug>.pdf` に PDF が保存されます。
 
 ### CLI オプションと環境変数
 
-| フラグ | 環境変数 | デフォルト値 | 説明 |
-| :--- | :--- | :--- | :--- |
-| `--url <url>` | `ZENN_BOOK_URL` | `https://zenn.dev/sc30gsw/books/7ff701b9811d04` | エクスポート対象の Zenn Book URL |
-| `--out <path>` | `ZENN_OUT_PDF` | `output/Cursor-pstack-book.pdf` | 出力先 PDF パス |
-| `--profile <dir>` | `ZENN_PROFILE_DIR` | `.zenn-browser-profile` | Chromium プロファイル保存先 |
-| `--skip-login` | `ZENN_SKIP_LOGIN=1` | `false` | 手動ログイン確認をスキップして既存プロファイルを使用 |
-| `--help`, `-h` | — | — | ヘルプを表示して終了 |
+| フラグ                      | 環境変数                              | デフォルト値            | 説明                                                 |
+| :-------------------------- | :------------------------------------ | :---------------------- | :--------------------------------------------------- |
+| `--url <url>`               | `ZENN_BOOK_URL`                       | 実行時にプロンプト入力  | エクスポート対象の Zenn Book URL                     |
+| `--out <path>`              | `ZENN_OUT_PDF`                        | `output/<slug>.pdf`     | 出力先 PDF パス                                      |
+| `--profile <dir>`           | `ZENN_PROFILE_DIR`                    | `.zenn-browser-profile` | Chromium プロファイル保存先                          |
+| `--paper-size <A4\|Letter>` | `ZENN_PAPER_SIZE`                     | `A4`                    | PDF 用紙サイズ                                       |
+| `--concurrency <n>`         | `ZENN_CONCURRENCY`                    | `12`                    | 並列チャプター描画ワーカー数（`1`〜`16`）            |
+| `--executable-path <path>`  | `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | —                       | 既存の Chrome / Chromium 実行ファイルパス            |
+| `--keep-chapters`           | —                                     | `false`                 | 各チャプター PDF と `manifest.json` を個別保存       |
+| `--no-cover`                | —                                     | `false`                 | 表紙ページ生成をスキップ                             |
+| `--no-toc`                  | —                                     | `false`                 | 目次ページ生成をスキップ（PDF しおりは維持）         |
+| `--skip-login`              | `ZENN_SKIP_LOGIN=1`                   | `false`                 | 手動ログイン確認をスキップして既存プロファイルを使用 |
+| `--help`, `-h`              | —                                     | —                       | ヘルプを表示して終了                                 |
 
 任意の Book を指定する例:
 

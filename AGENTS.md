@@ -4,7 +4,8 @@ Instructions for coding agents working in `zenn-book-exporter`.
 
 ## Architecture and entry points
 
-- `export.mjs` owns CLI parsing (`parseCliArgs`), book URL configuration (`buildBookConfig`), chapter link extraction (`getChapterLinks`), browser lifecycle, and PDF merging.
+- `export.mjs` owns CLI parsing (`parseCliArgs`), book URL configuration (`buildBookConfig`), chapter link extraction (`getChapterLinks`), and Playwright lifecycle.
+- `src/pdf.mjs` owns HTML table-of-contents rendering (`buildTocHtml`), PDF `/Outlines` bookmark creation (`addPdfOutlines`), and compressed merging (`mergeChapterPdfs`).
 - `test/export.test.mjs` holds unit tests using `node:test` and `node:assert/strict`.
 - `.github/workflows/ci.yml` runs syntax checks, unit tests, and repository guardrail checks on `main` and `pull_request`.
 
