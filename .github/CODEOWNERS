@@ -1,0 +1,6 @@
+# Global maintainer ownership: every PR requires maintainer review.
+* @Giovannorick
+/.github/ @Giovannorick
+/export.mjs @Giovannorick
+/package.json @Giovannorick
+/AGENTS.md @Giovannorick

@@ -1,0 +1,28 @@
+{
+  "name": "zenn-book-exporter",
+  "version": "1.0.0",
+  "description": "Export a Zenn book to a single A4 PDF using Playwright and pdf-lib",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "zenn-book-exporter": "./export.mjs"
+  },
+  "keywords": [
+    "zenn",
+    "pdf",
+    "exporter",
+    "playwright"
+  ],
+  "scripts": {
+    "export": "node export.mjs",
+    "check": "node --check export.mjs test/export.test.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.56.1"
+  }
+}

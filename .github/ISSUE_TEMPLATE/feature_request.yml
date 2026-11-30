@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a focused improvement to zenn-book-exporter
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What limitation or workflow friction does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the CLI flag, behavior, or documentation change.
+    validations:
+      required: true
