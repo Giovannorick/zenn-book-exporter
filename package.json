@@ -18,7 +18,7 @@
   ],
   "scripts": {
     "export": "node export.mjs",
-    "check": "node --check export.mjs test/export.test.mjs",
+    "check": "node --check export.mjs src/pdf.mjs test/export.test.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
